@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Coluna da direita ("rail") — folha COMPARTILHADA
+
+   O player ao vivo e a lista de chamadas. Extraida da presell2.css quando a
+   /vsl passou a usar o mesmo componente: duplicar faria as duas versoes
+   divergirem na primeira mudanca.
+   Depende de header-noticia.css (fontes). Carregar depois dela.
+
+   Quem usa: /ps2 e /vsl.
+   O POSICIONAMENTO da coluna (em que grade ela entra, e como ela se comporta
+   no celular) fica na folha de cada pagina — ele depende do layout de cada
+   uma, nao do componente.
+   ========================================================================== */
+
+/* A coluna declara a propria tipografia de base em vez de herdar a da pagina.
+   Herdando, ela mudava de tamanho conforme onde estivesse: na presell o body e
+   17px/1.65, na /vsl o Bootstrap poe 16px/1.5 — e o kicker, que so define o
+   tamanho, saia com entrelinha 31,5px em vez de 34,65, encurtando o cartao. */
+.rail {
+  display: block;
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #14161a;
+}
+
+.rail-list { list-style: none; margin: 16px 0 0; padding: 0; }
+
+.rail-sentinela { height: 1px; }
+
+.rail-video {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ---------- imagens ----------
+   As tres regras abaixo levam o pai no seletor de proposito. O tema da /vsl
+   traz `.elementor img { height:auto; max-width:100%; border-radius:0 }`, que
+   tem especificidade (0,1,1) e vencia `.rail-selo`/`.rail-thumb` (0,1,0): o
+   selo saia com a altura natural do arquivo (201x64 em vez de 66x21) e a foto
+   perdia o height:100% e o canto arredondado. Com o `.rail` na frente sao
+   (0,2,0) e o componente volta a mandar no proprio desenho — sem !important,
+   que fecharia a porta para ajustes futuros. */
+.rail .rail-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rail-live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0 0 18px;
+  border-bottom: 1px solid #e0e2e6;
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #101010;
+}
+
+.rail-tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 3px;
+  background: #e01212;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+
+.rail-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;  /* mais largo: com 96px a
+                                   foto ficava alta e estreita, e o cover
+                                   comia as laterais do retrato */
+  column-gap: 12px;
+  row-gap: 9px;
+  align-items: start;
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.rail-txt   { grid-column: 1; grid-row: 1; }
+
+.rail-desc  { grid-column: 1; grid-row: 2; }
+
+.rail-thumb { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+
+.rail-desc {
+  margin: 0;
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #5f666e;
+}
+
+.rail-kicker {
+  display: flex;
+  align-items: center;
+  gap: 3px;                      /* colado no selo, como na referencia */
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 300;              /* peso baixo de proposito: com 21px em caixa
+                                    alta, qualquer peso maior come a manchete */
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #101010;
+  margin-bottom: 6px;
+}
+
+.rail .rail-selo {
+  height: 21px;
+  width: auto;
+  flex: none;
+}
+
+.rail-tit {
+  display: block;
+  font-family: "TT Norms Pro Serif", "Source Serif 4", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21px;
+  color: #101010;
+}
+
+.rail .rail-thumb {
+  width: 100%;
+  height: 100%;                /* a altura vem da grade, nao da proporcao */
+  object-fit: cover;           /* enquadra sem distorcer o retrato */
+  border-radius: 4px;
+}
+
+@media (max-width: 999px) {
+.rail   { display: contents; }
+.rail-sentinela { order: 0; }
+.rail-topo      { order: 1; }
+.rail-list      { order: 4; }
+.rail-topo {
+    position: sticky;
+    top: 64px;                     /* altura do header, que e quem gruda */
+    z-index: 10;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0 14px;
+    border-bottom: 1px solid #e6e8ec;   /* divisor: separa da abertura */
+    transition: padding .22s ease, box-shadow .22s ease;
+  }
+.rail-video {
+    width: 190px;
+    flex: none;
+    transition: width .22s ease;
+  }
+.rail-live {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+  }
+.rail-tag { display: block; width: fit-content; margin-bottom: 7px; }
+.rail-topo.is-preso {
+    padding: 8px 0 10px;
+    box-shadow: 0 8px 12px -10px rgba(0, 0, 0, .45);
+  }
+.rail-topo.is-preso .rail-video { width: 112px; }
+.rail-topo.is-preso .rail-live  { font-size: 15px; }
+.rail-list {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #e6e8ec;
+  }
+.rail-item { grid-template-columns: minmax(0, 1fr) 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.rail-topo,
+  .rail-video { transition: none; }
+}
+
+@media (min-width: 1000px) {
+.rail  { grid-column: 2; grid-row: 1 / span 2; }
+.rail { padding-top: 28px; }
+.rail { align-self: stretch; }
+.rail-topo {
+    position: sticky;
+    /* 64px do header (a sub-nav nao gruda mais) + 16 de respiro */
+    top: 80px;
+    z-index: 1;
+    background: #fff;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 720px) {
+.rail-topo { top: 57px; }
+}

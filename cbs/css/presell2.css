@@ -1,0 +1,712 @@
+/* ==========================================================================
+   presell2.css — estilos do ARTIGO da ps2.
+
+   O header (e as duas @font-face) moram em header-noticia.css, carregada
+   antes desta. Sem ela, esta folha fica sem fonte.
+   ========================================================================== */
+
+/* ==========================================================================
+   Corpo do artigo — specs da referencia (a.k.a. TT Norms Pro Serif).
+
+   A fonte original e da TypeType, comercial, entao entra a Source Serif 4:
+   licenca OFL (pode hospedar aqui) e VARIAVEL, o que permite bater o
+   font-weight 450 exato em vez de arredondar para 400 ou 500.
+   Se um dia licenciar a TT Norms, ela ja esta primeiro na pilha.
+   ========================================================================== */
+
+.prose p {
+  box-sizing: border-box;
+  display: block;
+  font-family: "TT Norms Pro Serif", "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 18.08px;
+  font-weight: 450;
+  line-height: 27.12px;
+  color: rgb(16, 16, 16);
+  margin-block-start: 18.08px;
+  margin-block-end: 18.08px;
+  margin-inline: 0;
+  padding: 0 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Celular: uma unica margem esquerda.
+
+   No desktop cada peca tem o recuo da sua propria spec (item do menu 8px,
+   paragrafo 20px). Em tela estreita isso vira tres linhas verticais
+   diferentes - o icone em 16, a sub-nav em 24, o artigo em 36. Aqui todos
+   passam a nascer no padding do container (16px).
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .nh-sub-wrap { overflow: visible; }
+
+  .nh-sub-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+
+  .nh-sub-nav .nh-sub-item {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .nh-sub-nav a {
+    height: auto;
+    padding-block: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .titulo,
+  .prose p { padding-left: 0; padding-right: 0; }
+}
+
+/* ==========================================================================
+   Estilos da estrutura nova da ps2.
+   Herdam a serifada e a cor do corpo; mudam so o que a estrutura distingue.
+   ========================================================================== */
+
+/* "texto em vermelho separado" — destacado do fluxo, nao e titulo */
+
+.prose p.destaque-red {
+  color: #b60505;
+  font-weight: 600;
+  border-left: 3px solid #b60505;
+  padding-left: 14px;
+  margin-block: 24px;
+}
+
+/* titulos: mesma familia do corpo, variando cor e corpo de letra */
+
+.prose .tit-preto,
+.prose .tit-red,
+.prose .tit-red-md,
+.prose .tit-red-sm {
+  font-family: "TT Norms Pro Serif", "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  padding: 0 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.prose .tit-preto  { font-size: 24px; color: rgb(16, 16, 16); margin: 30px 0 12px; }
+
+.prose .tit-red    { font-size: 24px; color: #b60505;         margin: 34px 0 14px; }
+
+.prose .tit-red-md { font-size: 21px; color: #b60505;         margin: 30px 0 12px; }
+
+.prose .tit-red-sm { font-size: 18px; color: #b60505;         margin: 18px 0 8px; }
+
+/* bloco de depoimento (Morgan Freeman etc.): nome + fala centralizados,
+   como na referencia. O "+ p" pega so a fala logo abaixo do nome. */
+
+.prose .tit-red-sm,
+.prose .tit-red-sm + p { text-align: center; }
+
+/* "texto medio com peso maior" — acima do corpo, abaixo de um titulo */
+
+.prose p.texto-md {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+/* o CTA em LINK (nao botao), antes da imagem 10 */
+
+.prose p.cta-link {
+  text-align: center;
+  margin-block: 26px 14px;
+  padding: 0 20px;
+}
+
+.prose p.cta-link a {
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #0b57d0;              /* azul de link: sinaliza que e clicavel */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* no celular tudo acompanha a margem unica do container */
+
+@media (max-width: 720px) {
+.prose .tit-preto,
+  .prose .tit-red,
+  .prose .tit-red-md,
+  .prose .tit-red-sm,
+  .prose p.cta-link { padding-left: 0; padding-right: 0; }
+.prose p.destaque-red { padding-left: 12px; }
+.prose .tit-preto, .prose .tit-red { font-size: 22px; }
+.prose .tit-red-md { font-size: 19px; }
+.prose p.texto-md  { font-size: 18.5px; line-height: 28px; }
+}
+
+@media (max-width: 720px) {
+.meta-timestamp,
+  .meta-updated { padding-left: 0; padding-right: 0; }
+/* no celular o vao entre a autoria e a 1a imagem somava 48px
+     (padding-top da .prose + margin-top da .fig). Corta para 14px. */
+.prose { padding-top: 0; }
+.prose > .fig:first-child { margin-top: 14px; }
+}
+
+/* espaco reservado de imagem: mantem a proporcao original para o layout nao
+   mudar quando a imagem definitiva entrar no lugar */
+
+.img-vaga {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: repeating-linear-gradient(45deg,#f4f5f7 0 12px,#eceef1 12px 24px);
+  border: 1px dashed #c7ccd3;
+  border-radius: 4px;
+  color: #7b828c;
+  font-family: "Figtree", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Polimento editorial da ps2
+   Tudo aqui e ps2-only (nenhuma outra pagina carrega este arquivo).
+   Regras vem depois das originais de proposito: sobrescrevem por ordem,
+   sem precisar subir especificidade.
+   ========================================================================== */
+
+/* ---------- corpo ---------- */
+
+/* o negrito precisa PESAR: 680 na Source Serif quase empata com o texto
+   normal (450). 700 + tinta cheia e o que faz o olho parar nele. */
+
+.prose strong,
+.prose b { font-weight: 700; color: #101010; }
+
+.titulo { text-wrap: balance; }
+
+::selection { background: #b60505; color: #fff; }
+
+/* teclado: o foco tem que aparecer nos 8 destinos da /vsl */
+
+.prose a:focus-visible,
+.nh a:focus-visible,
+.nh button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- imagens ---------- */
+
+/* canto arredondado + sombra fina: sem isso a foto fica "recortada e colada"
+   no branco da pagina. A sombra e dupla — 1px de contato e 18px de difusao. */
+
+.fig-img img {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16,16,16,.06), 0 6px 18px rgba(16,16,16,.07);
+}
+
+.prose .fig { margin-top: 28px; }
+
+/* as 4 imagens clicaveis reagem ao mouse — as outras 11 nao, e essa
+   diferenca e justamente o que sinaliza qual leva ao video */
+
+.prose a.fig-img img { transition: filter .18s ease, transform .18s ease; }
+
+.prose a.fig-img:hover img { filter: brightness(1.04); }
+
+/* ---------- falas da entrevista ----------
+   Nome vira rotulo em caixa alta acima da fala (formato de revista), em vez
+   de "Nome:" inline. Da hierarquia e deixa o bloco escaneavel. */
+
+.prose .fala { margin-block: 14px 18px; }
+
+.prose .fig + .fala { margin-top: 14px; }
+
+.prose .fala-nome {
+  display: block;
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+/* host e guest na MESMA cor: quem esta falando ja se distingue pela foto
+   logo acima, nao precisa de tom de cinza para separar os dois */
+
+.prose .fala-nome.is-host,
+.prose .fala-nome.is-guest { color: #727272; }
+
+/* o ":" entra pelo CSS para nao ficar repetido nas 8 marcacoes do HTML */
+
+.prose .fala-nome::after { content: ":"; }
+
+/* continuacao da mesma resposta: nao repete o nome, so encosta no paragrafo
+   anterior para o leitor entender que ainda e a mesma voz */
+
+.prose .fala-segue { margin-top: 12px; }
+
+/* ---------- frase de virada (pull quote) ---------- */
+
+.prose p.destaque-red {
+  font-size: 20px;
+  line-height: 1.42;
+  border-left: 3px solid #b60505;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, rgba(182,5,5,.055), rgba(182,5,5,0) 72%);
+  padding: 14px 18px;
+  margin-block: 30px;
+}
+
+/* ---------- quebras de secao ----------
+   Um fio fino no topo separa o bloco do que veio antes sem precisar de
+   mais espaco em branco (que ja e caro no celular). */
+
+.prose .tit-red,
+.prose .tit-preto {
+  text-align: center;
+  text-wrap: balance;
+  border-top: 1px solid #e8e8e8;
+  padding-top: 30px;
+  margin-top: 42px;
+}
+
+.prose .tit-preto { font-size: 22px; line-height: 1.35; }
+
+/* ---------- depoimentos em cartao ---------- */
+
+.depo-card {
+  background: #fbfaf8;
+  border: 1px solid #ededea;
+  border-radius: 12px;
+  padding: 16px 16px 4px;
+  margin: 20px 0;
+}
+
+.depo-card .fig { margin: 0; }
+
+.depo-card .fig-img img { border-radius: 8px; box-shadow: none; }
+
+.prose .depo-card .tit-red-sm {
+  padding: 0;
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 19px;
+}
+
+/* fiozinho vermelho sob o nome: separa o nome da fala sem uma linha inteira */
+
+.prose .depo-card .tit-red-sm::after {
+  content: "";
+  display: block;
+  width: 26px; height: 2px;
+  background: #b60505;
+  border-radius: 2px;
+  margin: 9px auto 0;
+}
+
+.prose .depo-fala {
+  text-align: center;
+  font-size: 17.2px;
+  line-height: 26px;
+  color: #333;
+  padding: 0 2px;
+  margin-block: 12px 16px;
+}
+
+/* ---------- bloco de urgencia ---------- */
+
+.aviso {
+  margin: 36px 0 24px;
+  padding: 20px 18px 4px;
+  background: #fdf6f6;
+  border: 1px solid #f2dcdc;
+  border-left: 4px solid #b60505;
+  border-radius: 10px;
+}
+
+.prose .aviso .tit-red-md {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.prose .aviso p { padding: 0; }
+
+.prose .aviso p:last-child { margin-bottom: 18px; }
+
+/* ---------- botao ---------- */
+
+.prose .cta {
+  border-radius: 8px;
+  padding: 19px 24px;
+  margin: 16px 0 30px;
+  letter-spacing: .02em;
+  background: linear-gradient(180deg, #e01212, #c20c0c);
+}
+
+.prose .cta:hover { background: linear-gradient(180deg, #c20c0c, #a80808); }
+
+/* triangulo de play desenhado em CSS (nao depende de fonte de emoji):
+   o botao leva a um video, entao ele mostra um video */
+
+.prose .cta::before {
+  content: "";
+  display: inline-block;
+  width: 0; height: 0;
+  border-left: 10px solid currentColor;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-right: 12px;
+  transform: translateY(1px);
+}
+
+@media (max-width: 720px) {
+/* estes precisam ser repetidos aqui: as regras acima vem depois do
+     @media original do arquivo e reintroduziriam o recuo lateral */
+.prose .tit-red,
+  .prose .tit-preto { padding-left: 0; padding-right: 0; }
+.prose p.destaque-red { padding: 12px 14px; font-size: 18.5px; }
+.prose .tit-preto { font-size: 20px; }
+.depo-card { padding: 12px 12px 2px; border-radius: 10px; }
+.aviso { padding: 16px 15px 2px; }
+.prose .depo-fala { font-size: 16.6px; line-height: 25px; }
+.prose .fig { margin-top: 24px; }
+}
+
+/* o negrito global pinta de tinta preta — dentro dos blocos que ja tem cor
+   propria (pull quote vermelho, nome do depoimento) ele tem que herdar,
+   senao a frase de virada perde o vermelho justamente na parte forte */
+
+.prose p.destaque-red strong,
+.prose p.destaque-red b,
+.prose .tit-red-sm strong,
+.prose .tit-preto strong { color: inherit; }
+
+/* ==========================================================================
+   Grade do artigo (desktop) + coluna da direita
+
+   Referencia: texto a esquerda e uma coluna fixa a direita com o player ao
+   vivo e a lista de chamadas. A coluna atravessa as duas linhas da grade
+   (abertura e corpo), senao ela caberia so na altura do titulo.
+   Abaixo de 1000px a grade nao existe e a coluna da direita some — no
+   celular ela so empurraria o CTA para baixo.
+   ========================================================================== */
+
+/* ---------- coluna da direita: pecas que valem em QUALQUER largura ----------
+   Ficavam dentro do @media de desktop, e por isso o bloco do LIVE nao existia
+   no celular. So a LISTA de chamadas continua exclusiva do desktop. */
+
+/* o player: 16/9 fixo. O preto continua atras da imagem — se ela demorar
+   ou falhar, o quadro segue com cara de player, nao com um buraco branco */
+
+/* cover: a imagem tem 1672x941 (16/9 quase exato), entao o corte e minimo,
+   e qualquer troca futura fora de proporcao continua preenchendo o quadro */
+
+/* ---------- cartoes de chamada ----------
+   Sairam do @media de desktop: no celular eles aparecem no FIM do artigo,
+   entao as regras precisam valer nas duas larguras. */
+
+/* Duas linhas: em cima a chamada com a miniatura ao lado; embaixo o apoio
+   atravessando as duas colunas. Preso na coluna de texto (268px) o apoio
+   quebraria em 6 linhas magras — atravessando, cai para 3 e continua
+   legivel. */
+
+/* a foto atravessa as duas linhas e estica: assim ela vai do topo ao fim do
+   card em todos os itens, mesmo com manchetes de alturas diferentes */
+
+/* apoio: sans e cinza, para nao competir com a chamada serifada acima */
+
+/* flex, nao block: o selo e a editoria ficam na MESMA linha, com o selo
+   centrado na altura do texto por conta do align-items */
+
+/* Selo da marca a esquerda da editoria. Trocar o src de cada item no HTML
+   para pos outra imagem. A altura manda e a largura acompanha, entao
+   qualquer proporcao serve; flex:none impede que ele seja espremido quando
+   a editoria for uma palavra longa. */
+
+/* as imagens sao 1448x1086 (4/3 exato), entao o cover nao corta nada —
+   ele so garante o enquadramento se alguma troca vier fora de proporcao */
+
+/* ---------- celular ----------
+   O bloco vira uma faixa deitada (player a esquerda, LIVE + nome a direita)
+   logo abaixo da abertura, e gruda sob o header ao rolar. Quando gruda, o
+   player encolhe: a faixa some do caminho da leitura sem sumir da tela. */
+
+@media (max-width: 999px) {
+/* .artigo nao e grade aqui; o flex so serve para ORDENAR — a faixa sobe
+     para ANTES do titulo, logo abaixo da barra de secoes.
+     .rail vira display:contents porque um sticky so gruda ate o fim do
+     proprio pai: dentro da .rail (que no celular tem so a altura da faixa)
+     ele descolava depois de meia tela. Dissolvida a caixa, o pai passa a ser
+     o .artigo inteiro e a faixa acompanha a pagina toda. */
+.artigo { display: flex; flex-direction: column; }
+.hero           { order: 2; }
+.prose          { order: 3; }
+/* a lista de chamadas fecha a pagina, depois do ultimo CTA */
+/* largura no <img>, nao no container: e ela que anima. Transicao de
+     grid-template-columns nao e confiavel em todo navegador. */
+/* deitado o LIVE nao precisa do fio nem do respiro de baixo: quem separa
+     agora e a propria faixa */
+/* block + fit-content: inline-block deixava a tarja na MESMA linha do nome.
+     Deitada, ela tem que ficar por cima. */
+/* estado grudado: player menor e uma sombra fina para descolar do texto
+     que passa por baixo */
+/* fio antes da lista: sem ele os cartoes colam no ultimo botao e parecem
+     parte da oferta, e nao outra secao */
+/* na largura do celular a foto de 150px comeria a manchete */
+}
+
+/* quem pediu menos movimento recebe o mesmo layout, sem a interpolacao */
+
+@media (max-width: 720px) {
+  .kicker { padding-left: 0; padding-right: 0; }
+
+  .rail-topo,
+  .rail-sentinela {
+    display: none;
+  }
+
+  .rail-item {
+    grid-template-columns: minmax(0, 1fr) clamp(68px, 28%, 118px);
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+
+  .rail-kicker {
+    gap: 6px;
+    margin-bottom: 8px;
+    color: #454b53;
+    font-size: clamp(13px, 4vw, 16px);
+    font-weight: 650;
+    letter-spacing: .02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .rail .rail-selo {
+    height: 1cap;
+  }
+
+  .rail-tit a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+}
+
+@media (min-width: 1000px) {
+/* o conteiner do artigo cresce; o header segue com os 1360px dele */
+main > .wrap { max-width: 1180px; }
+.artigo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: max-content 1fr;
+    column-gap: 48px;
+    align-items: start;
+  }
+.hero  { grid-column: 1; grid-row: 1; }
+.prose { grid-column: 1; grid-row: 2; }
+.hero {
+    padding: 28px 0 6px;
+  }
+/* na coluna, o recuo de 20px do corpo nao vale: a coluna ja e o recuo.
+     Zerado aqui, o corpo alinha exatamente com o titulo.
+     Os blocos com caixa propria (pull quote, cartao de depoimento, aviso)
+     tem especificidade maior e mantem o padding deles. */
+.hero .kicker,
+  .hero .titulo,
+  .hero .meta-timestamp,
+  .hero .meta-updated,
+  .prose p,
+  .prose .tit-preto,
+  .prose .tit-red,
+  .prose .tit-red-md,
+  .prose .tit-red-sm,
+  .prose p.cta-link { padding-left: 0; padding-right: 0; }
+/* ---------- corpo ----------
+     Tipo maior: a referencia roda o corpo em ~20px, e o nosso 18px ficava
+     miudo agora que a pagina abriu. */
+/* o vao autoria -> 1a imagem somava 60px (6 do hero + 26 do prose + 28 da
+     figura). Zera o do prose e encurta o da figura: fica em 24px. */
+.prose { max-width: 680px; margin: 0; padding-top: 0; }
+.prose > .fig:first-child { margin-top: 18px; }
+.prose p { font-size: 19.5px; line-height: 30px; }
+.prose p.texto-md { font-size: 21px; line-height: 32px; }
+.prose .depo-fala { font-size: 18.6px; line-height: 29px; }
+.prose .tit-red,
+  .prose .tit-preto { font-size: 27px; }
+.prose .tit-red-md { font-size: 22px; }
+.prose .depo-card .tit-red-sm { font-size: 21px; }
+.prose p.destaque-red { font-size: 22px; }
+.prose p.cta-link a { font-size: 18px; }
+.prose .cta { font-size: 21px; }
+/* ---------- coluna da direita ---------- */
+/* stretch (e nao o "start" do container): sem esticar ate o fim da grade,
+     a caixa da coluna teria so a altura do proprio conteudo e o sticky
+     acabaria junto com ela, no primeiro terco do artigo */
+/* o player + a linha do LIVE grudam abaixo do header (medido: 111px de
+     header + sub-nav) e seguem a rolagem. Fundo branco e z-index para a
+     lista passar POR TRAS, nao por cima. */
+}
+
+/* Declarado depois do bloco de 999 de proposito: la o ponto de parada e 64px
+   (header de 63 + 1 da borda). Abaixo de 720 o header encolhe para 56 + 1,
+   entao a faixa do LIVE tem que grudar 7px mais acima — senao sobraria uma
+   fresta branca entre os dois. */
+
+/* ---------- logo do rodape ----------
+   O rodape e escuro (#101114) e a marca e monocromatica e clara-escura demais
+   para ele. brightness(0) achata tudo em preto e invert(1) devolve em branco:
+   funciona com qualquer arte de uma cor so, sem precisar de um segundo
+   arquivo em versao clara. Se a marca definitiva for colorida, apagar o
+   filtro e usar a versao para fundo escuro. */
+
+/* ---------- enfase no corpo ----------
+   O sublinhado padrao do navegador corta as descidas de g, p e y. Afastado e
+   afinado ele marca a frase sem sujar a leitura; a cor puxada do proprio
+   texto (currentColor) faz o traco herdar o vermelho dentro do pull quote. */
+
+.prose u {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
+}
+
+/* italico da Source Serif: o arquivo variavel so tem o desenho reto, entao o
+   navegador inclina sinteticamente. Um respiro a direita evita que a ultima
+   letra inclinada encoste na palavra seguinte. */
+
+.prose em {
+  font-style: italic;
+  padding-right: .04em;
+}
+
+@media (max-width: 720px) {
+/* tela menor, entrelinha menor: o traco sobe um pouco para nao encostar na
+     linha de baixo */
+.prose u { text-underline-offset: 3px; }
+}
+
+.video-loading-note {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid #a60b0d;
+  background: #f4f5f7;
+  color: #243243;
+  font: 400 clamp(12px, 3.4vw, 14px)/1.45 system-ui, sans-serif;
+}
+
+.video-loading-note strong {
+  color: #a60b0d;
+}
+
+.prose .fig:has(+ .video-loading-note) {
+  margin-bottom: 0;
+}
+
+.prose .fig:has(vturb-smartplayer) {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+}
+
+.toenail-faq {
+  margin-block: 24px;
+  padding: 20px 24px 8px;
+  border: 1px solid #e3e6eb;
+  border-top: 3px solid #a60b0d;
+  border-radius: 6px;
+  background: #f7f8fa;
+  color: #14161a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.toenail-faq h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.toenail-faq details {
+  border-top: 1px solid #e3e6eb;
+}
+
+.toenail-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  list-style: none;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.toenail-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.toenail-faq summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: #a60b0d;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.toenail-faq details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.toenail-faq summary:hover {
+  color: #a60b0d;
+}
+
+.toenail-faq summary:focus-visible {
+  outline: 2px solid #a60b0d;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.prose .toenail-faq details p {
+  margin: 0 28px 14px 0;
+  padding: 0;
+  color: #434c58;
+  font: inherit;
+}
+
+@media (max-width: 720px) {
+  .toenail-faq {
+    display: none;
+  }
+}
+
+#pitch-offer {
+  order: 4;
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  #pitch-offer {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}

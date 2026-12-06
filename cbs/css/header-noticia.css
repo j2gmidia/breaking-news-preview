@@ -1,0 +1,588 @@
+/* ==========================================================================
+   Header de noticiario — folha COMPARTILHADA
+
+   Saiu da presell2.css para a /vsl poder usar o mesmo header sem arrastar
+   junto os estilos do artigo (corpo, depoimentos, coluna da direita...).
+   Carregar esta folha ANTES da presell2.css: as duas declaracoes de @font-face
+   moram aqui, e a presell2 depende delas.
+
+   Quem usa: /ps2 e /vsl. Carrega o header, a abertura e o rodape.
+   ========================================================================== */
+
+/* A pagina e clara, e isso precisa estar DECLARADO — nao so implicito no
+   fundo branco.
+
+   O "icone badge.svg" traz dentro dele um @media (prefers-color-scheme: dark)
+   que troca o preenchimento de #101010 para #F2F2F2. Um SVG carregado por
+   <img> resolve esse @media contra o esquema da propria pagina; sem esta
+   linha, quando o sistema esta em modo escuro ele pega a variante clara e o
+   icone quase some no fundo cinza da pilula.
+   A presell ja tinha isto na presell.css; a /vsl nao tinha, e era essa a
+   diferenca entre os dois badges. */
+html { color-scheme: light; }
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/sourceserif4-tex.woff2?v=7e4bfad8") format("woff2-variations");
+  font-weight: 400 700;          /* eixo optico 14-40 preservado: fixa-lo
+                                    engrossava a manchete de 40px */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Figtree — hospedada aqui mesmo.
+
+   Licenca SIL OFL, que permite redistribuir e hospedar no proprio servidor.
+   Auto-hospedar em vez de puxar do Google Fonts evita 2 conexoes externas
+   (fonts.googleapis + fonts.gstatic) e o atraso delas na primeira pintura.
+   Escolhida por medicao: e a de desenho mais proximo da Proxima Nova entre as
+   livres, com desvio de largura de 2,9% nas 4 palavras do menu.
+   ========================================================================== */
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-var-sub.woff2?v=42197e7d") format("woff2-variations");
+  /* Faixa 300-700. O eixo do arquivo comeca em 300 (medido: com a faixa
+     antiga de 400-700 o peso 300 saia identico ao 400, clampado). O teto
+     subiu para 900 porque o badge pede 800 — e 800 numa faixa que termina em
+     700 sai igual ao 700, sem efeito nenhum.
+     Quem pedia 800 antes e devia continuar igual (o logotipo em texto e a
+     tarja LIVE) foi fixado em 700 na propria regra. */
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Header da ps2 — noticiario claro (nav a esquerda, logo ao centro, lupa a direita)
+
+   Folha propria, carregada DEPOIS de presell.css: a ps1 divide o presell.css
+   e nao pode mudar de aparencia. Prefixo nh- (news header) para nao colidir
+   com nenhuma regra existente.
+   ========================================================================== */
+
+.nh {
+  background: #fff;
+  border-bottom: 1px solid #e6e8ec;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* 1fr auto 1fr mantem a logo no centro OTICO da tela, e nao no meio do espaco
+   que sobra — se fosse flex com space-between, a logo andaria conforme o
+   tamanho do menu. */
+.nh-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 16px;
+  min-height: 63px;          /* 63 + 1px da borda = os 64px da referencia */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------- menu ----------
+   Estrutura da referencia: o <li> carrega a altura (32px) e o respiro
+   (padding 0 8px); o <a> do texto tem 16px de altura e line-height 16px.
+   Separar os dois papeis e o que faz o alinhamento vertical bater. */
+.nh-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;                    /* o espacamento vem do padding do <li> */
+  min-width: 0;              /* sem isto o flex recusa encolher e estoura a linha */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nh-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;                 /* respiro entre o texto e a setinha */
+  height: 32px;
+  padding: 0 13px;          /* mesmo respiro da sub-nav: 26px entre itens */
+  list-style: none;
+  flex: none;
+}
+
+/* o primeiro mantem os 8px da spec para "Latest" nao sair do lugar — e o
+   ponto onde as duas barras (menu e sub-nav) alinham a esquerda */
+.nh-item:first-child { padding-left: 8px; }
+
+.nh-item-title {
+  box-sizing: border-box;
+  display: block;
+  height: 16px;
+  line-height: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: normal;
+  color: #101010;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.nh-item-title:hover { text-decoration: none; color: #000; }
+
+/* o pontinho vermelho do "Live"
+   spec: a.site-nav__item-title::before  4 x 4  background #B60505 */
+.nh-item-title.is-live::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #B60505;
+  margin-right: 4px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+.nh-item .chev {
+  width: 8px;               /* spec: svg.site-nav__item-icon_chevron-down 8 x 8 */
+  height: 8px;
+  color: #101010;
+  flex: none;
+  /* desce um tico. centrado na caixa do texto a seta sobe demais, porque
+     "Latest" nao tem descendente - o centro otico fica abaixo do geometrico.
+     relative/top nao mexe no layout, so no desenho. */
+  position: relative;
+  top: 2px;
+}
+
+/* o "..." no fim do menu: e um icone, nao texto - sem altura de linha */
+.nh-item--mais .nh-mais {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  color: #101010;
+}
+
+/* ---------- botao de menu (so no celular) ----------
+   spec: svg.site-nav__item-icon--type-open  18 x 18  cor #101010 */
+.nh-burger {
+  display: none;               /* no desktop o menu aparece por extenso */
+  align-items: center;
+  justify-content: flex-start;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #101010;
+  cursor: pointer;
+}
+
+.nh-burger svg { width: 18px; height: 18px; display: block; }
+
+/* ---------- logo ---------- */
+.nh-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* serve para PNG, para SVG por <img> e para SVG colado inline: nos tres a
+   altura manda e a largura acompanha, entao a barra nao muda de altura
+   qualquer que seja a proporcao do arquivo */
+.nh-logo img,
+.nh-logo svg {
+  display: block;
+  height: 20px;              /* a altura manda; a largura acompanha */
+  width: auto;
+  max-width: 240px;
+}
+
+/* Espaco reservado da logo, se voltar a usar o <span class="ph">.
+   Sem cor: a caixa continua ocupando os 144x20 para o menu e a lupa nao
+   reposicionarem quando a logo entrar — o header nao vai "pular". */
+.nh-logo .ph {
+  display: block;
+  width: 144px;
+  height: 20px;
+}
+
+/* Logotipo em TEXTO — sem uso no momento (a marca e so o icone). Fica aqui
+   pronto caso o nome volte a aparecer ao lado do simbolo.
+   Usa a Figtree que a pagina ja carrega: nenhuma requisicao a mais, nitido em
+   qualquer densidade de tela e sem risco de estourar a caixa como um SVG de
+   largura desconhecida. */
+.nh-marca {
+  display: block;
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 700;              /* era 800 clampado em 700; fixado para nao
+                                    mudar de aparencia com a faixa aberta */
+  line-height: 20px;
+  letter-spacing: -.025em;
+  color: #101010;
+  white-space: nowrap;
+}
+/* a segunda palavra em vermelho: e o que separa um logotipo de um titulo */
+.nh-marca b { color: #b60505; font-weight: 700; }
+
+/* ---------- lupa ---------- */
+.nh-search {
+  justify-self: end;
+  display: grid;
+  /* "center end": centra na vertical, encosta na direita. O botao continua
+     com 40px de area de toque, mas o icone para na mesma margem do texto -
+     centrado, ele sobrava 9,5px de folga morta e recuava sozinho. */
+  place-items: center end;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #16181c;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nh-search:hover { background: #f2f4f6; }
+.nh-search svg   { width: 21px; height: 21px; }
+
+/* ==========================================================================
+   Celular: o menu nao cabe na mesma linha da logo. Vai para uma faixa propria
+   embaixo, rolavel na horizontal — assim nenhum item some e nada quebra linha.
+   ========================================================================== */
+/* Uma linha so: botao a esquerda, logo ao centro, lupa a direita.
+   O corte e em 1000px, nao em 720: medido, o menu por extenso pede ~980px de
+   janela (385px de itens de cada lado + 144 da logo + respiros). Entre 721 e
+   999 ele nao cabia e passava POR BAIXO da logo, cortando "Shows" e o "...".
+   Mesmo corte da grade do artigo, entao as duas coisas mudam juntas. */
+@media (max-width: 999px) {
+  .nh-wrap {
+    grid-template-areas: "esq logo dir";
+    padding: 0 16px;
+  }
+
+  .nh-burger { display: flex; grid-area: esq; }
+  .nh-logo   { grid-area: logo; }
+  .nh-search { grid-area: dir; }
+  .nh-nav    { display: none; }
+}
+
+@media (max-width: 720px) {
+  .nh-wrap { min-height: 56px; }
+  .nh-logo .ph { width: 132px; height: 18px; }
+  /* a logo de verdade encolhe junto com o espaco reservado */
+  .nh-logo img,
+  .nh-logo svg { height: 18px; }
+  .nh-marca { font-size: 19px; line-height: 18px; }
+}
+
+/* ==========================================================================
+   Sub-nav de secao (abaixo do header)
+   ========================================================================== */
+
+.nh-sub {
+  background: #fff;
+  border-bottom: 1px solid #e6e8ec;
+}
+
+.nh-sub-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 16px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* rola na horizontal em vez de quebrar linha: mantem a barra com uma
+     linha so em qualquer largura, igual a referencia */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nh-sub-wrap::-webkit-scrollbar { display: none; }
+
+.nh-sub-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;                    /* espacamento pelo padding de cada item */
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nh-sub-item { display: flex; align-items: center; padding: 0 13px; flex: none; }
+/* o primeiro item alinha com o 'Latest' do menu de cima, que tem
+   padding-left de 8px (spec do li.site-nav__item) */
+.nh-sub-item:first-child { padding-left: 8px; }
+
+.nh-sub-nav a {
+  box-sizing: border-box;
+  display: block;
+  height: 16px;
+  line-height: 16px;
+  color: #101010;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.nh-sub-nav a:hover { color: #000; text-decoration: underline; }
+
+/* Selo ao lado de um item da sub-nav. O <li> ja e flex, entao ele fica na
+   mesma linha; o margin-left e o unico respiro necessario.
+   line-height 1 de proposito: a altura da pilula vem so do padding, senao
+   ela herda a entrelinha do texto e cresce sem controle. */
+.nh-badge {
+  display: flex;
+  align-items: center;           /* centra o texto na altura fixa da pilula */
+  align-self: flex-start;
+  column-gap: 6px;               /* respiro entre o icone e a palavra */
+  height: 25.86px;
+  padding: 0 8px;
+  border-radius: 4px;
+  /* cinza por transparencia, nao #DBDBDB cravado: sobre o branco da pagina da
+     exatamente o mesmo tom, e se o fundo mudar a pilula acompanha */
+  background: rgba(16, 16, 16, .15);
+  color: rgb(16, 16, 16);
+  font-family: "TT Norms Pro", "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 14.08px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Icone dentro da pilula, a esquerda da palavra. A altura manda e a largura
+   acompanha; flex:none impede que ele seja espremido se a palavra crescer.
+   Trocar o src no HTML para pos outra imagem.
+
+   O seletor precisa do pai: na /vsl o badge fica dentro do wrapper do
+   Elementor, que traz ".elementor img{height:auto}". Esse seletor tem
+   especificidade (0,1,1) e vencia o ".nh-badge-ico" sozinho (0,1,0) —
+   por isso o icone saia no tamanho natural (34px) la e em 15px aqui.
+   Com o pai a conta vira (0,2,0) e ganha, sem precisar de !important. */
+.nh-badge .nh-badge-ico {
+  height: 15px;
+  width: auto;
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  .nh-sub-wrap { padding: 0 16px; min-height: 42px; gap: 13px; }
+  .nh-sub-nav a  { font-size: 15px; }
+  .nh-sub-item   { padding: 0 10px; }
+  .nh-sub-nav   { gap: 18px; }
+}
+
+/* ==========================================================================
+   Header + sub-nav grudam juntos ao rolar.
+
+   Fixa-se o CONTEINER dos dois, e nao cada um com seu `top`. No celular o
+   header tem duas linhas e muda de altura, entao um `top: 58px` na sub-nav
+   desalinharia - aqui nao existe numero para acertar.
+   ========================================================================== */
+
+/* Proxima Nova e licenciada (Adobe Fonts) - nao da para embutir. Fica primeiro
+   na pilha: se a maquina tiver, usa; senao cai num sans proximo do sistema,
+   sem custar nenhuma requisicao extra. */
+.nh-fixo,
+.nh-fixo * {
+  font-family: "Figtree", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* display:contents dissolve a caixa do conteiner. Sem isso o sticky do .nh
+   ficaria preso DENTRO dela: um sticky so gruda ate o fim do proprio pai, e
+   como o conteiner tem 111px de altura, o header rolaria embora junto.
+   O fundo branco sai daqui, mas .nh e .nh-sub ja tem o deles. */
+.nh-fixo { display: contents; }
+
+/* So o HEADER gruda. A sub-nav fica dentro do .nh-fixo mas sem sticky
+   proprio, entao ela sobe junto com a pagina e some. */
+.nh { position: sticky; top: 0; z-index: 30; }
+
+
+
+/* ==========================================================================
+   Kit de abertura do artigo — titulo, editoria e linha de autoria.
+
+   Tambem saiu da presell2.css: a /vsl usa a mesma abertura, e sem isto ela
+   teria de duplicar as regras (que iam divergir na primeira mudanca).
+   O que continua na presell2 e so o que depende da GRADE de duas colunas
+   dela: o posicionamento do .hero e o recuo lateral zerado.
+   ========================================================================== */
+
+/* ==========================================================================
+   Titulo do artigo — specs da referencia (h1.content__title)
+   ========================================================================== */
+.titulo {
+  box-sizing: border-box;
+  display: block;
+  font-family: "TT Norms Pro Serif", "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: 0;             /* o titulo antigo tinha -.03em, a spec nao tem */
+  color: rgb(16, 16, 16);
+  margin-block-start: 8px;
+  margin-block-end: 12px;
+  margin-inline: 0;
+  max-width: 100%;
+  padding: 0 20px;               /* mesmo recuo lateral do corpo, para alinhar */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==========================================================================
+   Linha de data abaixo do titulo (p.content__meta--timestamp)
+
+   Fonte SANS aqui, nao a serifada do corpo: a referencia usa TT Norms Pro
+   (sans) neste elemento, e nao TT Norms Pro Serif. A Figtree cobre esse papel.
+   ========================================================================== */
+.prose .meta-timestamp,
+.meta-timestamp,
+.meta-updated {
+  box-sizing: border-box;
+  display: block;
+  font-family: "TT Norms Pro", "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 20px;
+  height: auto;
+  color: rgb(95, 95, 95);
+  margin: 0;
+  padding: 0 20px;               /* mesmo recuo do titulo e do corpo */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* sao duas linhas: autoria em cima, "Updated on" embaixo */
+.meta-timestamp { margin-bottom: 8px; }
+
+/* o nome e link na referencia — sublinhado, mas na mesma cor do resto da
+   linha: e assinatura, nao um destaque para clicar */
+.meta-timestamp a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.meta-timestamp a:hover { color: #101010; }
+
+/* respiro do topo em qualquer largura; no desktop a grade repoe um maior */
+.hero { padding-top: 16px; }
+
+/* rotulo de editoria acima do titulo */
+.kicker {
+  display: flex;                 /* badge e editoria na mesma linha */
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding: 0 20px;
+  font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.kicker a {
+  color: #727272;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.kicker a:hover { color: #b60505; }
+
+/* corpo maior na tela grande — vale nas duas paginas */
+@media (min-width: 1000px) {
+  .hero .titulo {
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -.005em;
+    margin: 0 0 18px;
+  }
+  .hero .meta-timestamp,
+  .hero .meta-updated {
+    font-size: 16px;
+    line-height: 20px;
+    height: auto;
+  }
+}
+
+
+/* ==========================================================================
+   Rodape
+
+   As mesmas regras existem na presell.css, que a /ps1 usa — por isso a copia
+   aqui em vez de um recorte: mexer la quebraria a ps1. Se um dia os valores
+   divergirem, este arquivo e o que manda nas paginas que o carregam, porque
+   vem depois.
+   ========================================================================== */
+.rodape {
+  background: #101114;
+  color: #c7ccd3;
+  margin-top: 34px;
+  padding: 26px 0 14px;
+}
+.rodape .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+.rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  padding-bottom: 16px;
+}
+/* <span> e rotulo sem destino (ps2); <a> e link de verdade (vsl, para as
+   paginas de politica). Mesmo desenho nos dois, mas so o link ganha
+   sublinhado no hover — o rotulo nao pode parecer clicavel. */
+.rodape-links span,
+.rodape-links a { color: #e7eaee; font-size: 14.5px; text-decoration: none; }
+.rodape-links a:hover { text-decoration: underline; }
+
+/* O margin-bottom zerado importa: o tema da /vsl aplica 1rem a todo <p>
+   (Bootstrap), e essa margem sobrava abaixo do copyright — 46px de vao ali
+   contra 30 na presell, que zera <p> no reset dela. Declarado aqui, o rodape
+   termina igual nas duas. */
+.rodape-copy {
+  font-size: 12px;
+  color: #6f767e;
+  text-align: center;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* ---------- logo do rodape ----------
+   O rodape e escuro e a marca e monocromatica: brightness(0) achata tudo em
+   preto e invert(1) devolve em branco, entao nao precisa de um segundo
+   arquivo em versao clara. Se a marca definitiva for colorida, apagar o
+   filtro e usar a versao para fundo escuro. */
+/* O padding e o line-height zerados nao sao enfeite: o tema da /vsl poe
+   padding:25px neste link e deixa a imagem como inline, entao a caixa media
+   74px para uma logo de 18 e o vao ate o copyright saia em 47px — contra 20 na
+   presell, que por acaso ja tinha um reset de img para block. Com a imagem em
+   block e a caixa sem folga, o rodape mede o mesmo onde quer que esteja, e o
+   unico numero que separa a logo do texto e a margem abaixo. */
+.rodape-logo {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 12px;
+  padding: 0;
+  line-height: 0;
+}
+.rodape-logo img {
+  display: block;
+  height: 18px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: .92;
+}
+
+@media (max-width: 720px) {
+  .rodape .wrap { padding: 0 16px; }
+}

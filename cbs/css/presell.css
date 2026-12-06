@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Presell — Front of Mind
+   CSS proprio, isolado do bootstrap/custom.css do funil: a /vsl carrega um
+   tema herdado e misturar os dois so traria conflito de reset e de tipografia.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:        #14161a;
+  --ink-soft:   #454b54;
+  --ink-faint:  #6b7280;
+  --line:       #e4e7eb;
+  --line-soft:  #f0f2f4;
+  --page:       #ffffff;
+
+  /* ambar do mel: liga com o produto sem precisar dizer o nome dele */
+  --accent:     #b4761a;
+  --accent-dk:  #8a5a12;
+  --accent-bg:  #fdf7ec;
+
+  /* vermelho de noticiario; a tarja de rotulo usa o tom um passo mais escuro */
+  --red:        #d10d0d;
+  --red-dk:     #b50a0a;
+  --bar-bg:     #14161a;
+  --bar-ink:    #f4f5f7;
+
+  --wrap:       1120px;
+  --read:       680px;
+  --radius:     10px;
+}
+
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-dk); }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--bar-bg); color: #fff; padding: 10px 16px; z-index: 99;
+  text-decoration: none; border-radius: 0 0 8px 0;
+}
+.skip:focus { left: 0; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ---------- tarja de rotulo ----------
+   Diz o que a pagina e. Um header com cara de noticiario sem este rotulo e o
+   que caracteriza publicidade disfarcada; com ele, e advertorial declarado.
+   Por isso ela fica ACIMA do header e nunca some, nem no celular. */
+.abar {
+  background: var(--red-dk);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-align: center;
+}
+.abar .wrap {
+  min-height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  padding-top: 5px; padding-bottom: 5px;
+}
+
+/* ---------- header de noticiario ---------- */
+.site-header {
+  background: var(--red);
+  position: sticky; top: 0; z-index: 20;
+}
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 62px;
+}
+
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand .word {
+  color: #fff;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1;
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* so a lupa a direita — o header da referencia nao tem menu nem links */
+.icon-btn {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 8px;
+  background: none; border: 0; cursor: pointer; color: #fff;
+  font: inherit; line-height: 1;
+}
+.icon-btn:hover { background: rgba(255,255,255,.14); }
+.icon-btn svg { width: 24px; height: 24px; }
+
+/* ---------- linha de credito editorial ---------- */
+.byline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+  font-size: 13.5px; color: var(--ink-faint);
+  padding: 14px 0; border-bottom: 1px solid var(--line-soft);
+}
+.byline .who { color: var(--ink-soft); font-weight: 600; }
+.byline .sep { opacity: .5; }
+.byline .tag {
+  font-size: 10.5px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase;
+  color: #fff; background: var(--red);
+  padding: 3px 9px; border-radius: 3px;
+}
+
+/* divulgacao de comissao: discreta, mas acima da dobra e legivel */
+.disclosure {
+  font-size: 12.5px; line-height: 1.5; color: var(--ink-faint);
+  padding: 10px 0 0; max-width: var(--read);
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .abar { font-size: 11px; }
+  .site-header .wrap { min-height: 54px; }
+  .brand .word { font-size: 27px; }
+
+}
+
+/* ---------- corpo do artigo ---------- */
+.titulo {
+  font-size: clamp(28px, 4.6vw, 42px);
+  line-height: 1.13; font-weight: 800; letter-spacing: -.03em;
+  margin: 26px 0 4px; max-width: 19ch; text-wrap: balance;
+}
+.prose { max-width: var(--read); padding: 22px 0 0; }
+.prose p { margin-bottom: 17px; color: var(--ink-soft); }
+.prose strong { color: var(--ink); font-weight: 680; }
+
+/* ---------- assinatura do autor ---------- */
+.autor { display: flex; align-items: center; gap: 13px; padding: 16px 0 4px; }
+.autor-foto {
+  width: 58px; height: 58px; border-radius: 50%; flex: none;
+  background: var(--line-soft); border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--ink-faint);
+}
+.autor-txt p { margin: 0; line-height: 1.42; }
+.autor-linha1 { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+/* o nome em vermelho e o unico ponto de cor da assinatura: puxa o olho
+   para a autoria sem precisar aumentar o corpo do texto */
+.autor-nome { color: var(--red); }
+.autor-linha2 { font-size: 14px; font-weight: 700; color: var(--ink); }
+.autor-linha3 { font-size: 12.5px; color: var(--ink-faint); }
+
+/* ---------- figura ---------- */
+.fig { margin: 26px 0 0; max-width: var(--read); }
+.fig-ph {
+  aspect-ratio: 16 / 9; border-radius: 6px;
+  background: var(--line-soft); border: 1px dashed var(--line);
+  display: grid; place-items: center;
+  font-size: 13px; color: var(--ink-faint);
+}
+.fig figcaption { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .autor-foto { width: 50px; height: 50px; }
+  .autor-linha1, .autor-linha2 { font-size: 13.5px; }
+}
+
+/* ---------- subtitulo de virada ----------
+   Vermelho e centralizado: e o unico elemento do corpo que quebra a coluna de
+   leitura, entao funciona como respiro e como marcador de secao ao mesmo tempo. */
+.sub-red {
+  color: var(--red);
+  font-size: clamp(23px, 3.4vw, 31px);
+  font-weight: 800; letter-spacing: -.02em; line-height: 1.2;
+  text-align: center; text-wrap: balance;
+  max-width: var(--read);
+  margin: 30px 0 22px;
+}
+
+/* placeholder de video: mesmo box da imagem, com o botao de play por cima */
+.fig-ph.is-video { position: relative; background: #1a1c20; color: #9aa1ab; }
+.fig-ph.is-video .play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 62px; height: 62px; border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+}
+.fig-ph.is-video .play::after {
+  content: ""; position: absolute; top: 50%; left: 54%;
+  transform: translate(-50%, -50%);
+  border-left: 19px solid var(--red);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+}
+
+/* ---------- falas da entrevista ---------- */
+.fala { margin-bottom: 13px; }
+.fala b { color: var(--ink); font-weight: 700; }
+
+/* ---------- botao de CTA ----------
+   Largura total da coluna de leitura: no celular vira um alvo de toque que
+   ocupa a tela inteira, que e o que se quer de um CTA de presell. */
+.cta {
+  display: block; max-width: var(--read);
+  background: var(--red); color: #fff;
+  font-size: clamp(17px, 2.6vw, 21px); font-weight: 800;
+  text-align: center; text-decoration: none;
+  padding: 18px 22px; border-radius: 4px;
+  margin: 14px 0 26px;
+
+  /* a sombra e o que da o volume: sem ela o translateY parece so um pulo.
+     O deslocamento e de 3px — o suficiente para o dedo sentir, sem empurrar
+     o texto ao redor (o botao nao muda de altura, so de posicao). */
+  box-shadow: 0 4px 0 var(--red-dk), 0 6px 14px rgba(0,0,0,.18);
+  transition: transform .09s ease, box-shadow .09s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.cta:hover { background: var(--red-dk); }
+
+/* afunda: desce 3px e a sombra encolhe na mesma medida */
+.cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--red-dk), 0 2px 5px rgba(0,0,0,.16);
+}
+
+/* quem pediu menos movimento continua tendo o retorno, so que sem deslocamento */
+@media (prefers-reduced-motion: reduce) {
+  .cta { transition: background .15s ease; }
+  .cta:active { transform: none; box-shadow: 0 1px 0 var(--red-dk); filter: brightness(.92); }
+}
+.link-red { color: var(--red); font-weight: 700; }
+
+/* ---------- depoimentos ---------- */
+.depo { margin: 22px 0; max-width: var(--read); }
+.depo figcaption {
+  font-size: 15.5px; line-height: 1.55; color: var(--ink-soft);
+  text-align: center; margin-top: 12px;
+}
+.depo figcaption.destaque {
+  font-size: clamp(19px, 2.8vw, 25px); line-height: 1.4;
+  color: #9aa1ab; text-align: center;
+}
+.fig-ph.is-retrato { aspect-ratio: 4 / 3; }
+
+.prose.center { text-align: center; }
+.italico { font-style: italic; }
+
+/* ---------- rodape ---------- */
+.rodape { background: #101114; color: #c7ccd3; margin-top: 34px; padding: 26px 0 30px; }
+.rodape-links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
+  padding-bottom: 16px;
+}
+/* sao rotulos, nao links: nenhum destino, nenhum cursor de mao, nenhum
+   sublinhado no hover — se parecessem clicaveis, seriam links quebrados */
+.rodape-links span { color: #e7eaee; font-size: 14.5px; }
+.rodape-txt {
+  font-size: 11.5px; line-height: 1.55; color: #8a9199;
+  text-align: center; max-width: 900px; margin: 0 auto 12px;
+}
+.rodape-copy { font-size: 12px; color: #6f767e; text-align: center; margin-top: 6px; }
+
+/* ---------- coluna do artigo ----------
+   O .wrap centraliza uma caixa de 1120px, mas os blocos internos tem 680px e
+   ficavam encostados na esquerda dela. Estreitar o proprio wrap do <main>
+   resolve de uma vez para todos os filhos — em vez de espalhar margin:auto
+   em .prose, .fig, .cta, .depo e companhia.
+   O header e o rodape seguem largos porque usam o .wrap deles. */
+main > .wrap { max-width: var(--read); }
+
+/* com a coluna ja limitada, estes nao precisam mais de limite proprio */
+.titulo { max-width: none; }
+.prose, .fig, .cta, .depo, .disclosure, .sub-red { max-width: none; }
+
+/* ---------- imagens reais no lugar dos placeholders ---------- */
+.fig-img { display: block; }
+.fig-img img { width: 100%; height: auto; border-radius: 4px; }
+/* avatar do autor: quadrado recortado no circulo, sem distorcer o retrato */
+img.autor-foto { object-fit: cover; object-position: center 22%; }
