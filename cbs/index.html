@@ -226,15 +226,11 @@ figure.fig.lead-video-frame {
         </div>
         <style id="loto-pitch-style">
 #pitch-offer[hidden] { display: none !important; }
-#pitch-offer .loto-pitch-banner-link {
-  display: block;
-  margin: 12px auto 0;
-}
-#pitch-offer .loto-pitch-banner {
+.loto-pitch-banner {
   display: block;
   width: 100%;
   height: auto;
-  margin: 0 auto;
+  margin: 12px auto 0;
   border-radius: 11px;
 }
 @media (max-width: 767px) {
@@ -397,10 +393,8 @@ figure.fig.lead-video-frame {
     </span>
     <span class="loto-pitch-cursor" aria-hidden="true"><img src="img/loto-guide/buy-cursor.webp" alt="" width="87" height="87"></span>
   </a>
-  <a id="btn-banner" class="loto-pitch-banner-link" href="https://paggins.com/checkout/b1ddf447-e193-4d7d-bd03-c75645b7b816">
-    <img class="loto-pitch-banner" src="img/loto-guide/lotto-money-quick-pick-banner.webp" alt="Generate Your First Lottery Combination. Use Quick Pick or choose your own numbers." width="1440" height="480" loading="lazy" decoding="async">
-  </a>
 </section>
+<img class="loto-pitch-banner" src="img/loto-guide/lotto-money-quick-pick-banner.webp" alt="Generate Your First Lottery Combination. Use Quick Pick or choose your own numbers." width="1440" height="480" loading="lazy" decoding="async">
 <script>
 (() => {
   const pitch = document.getElementById('pitch-offer');
@@ -438,8 +432,6 @@ figure.fig.lead-video-frame {
     for (const value of incoming.getAll(key)) destination.searchParams.append(key, value);
   }
   checkout.href = destination.href;
-  const banner = document.getElementById('btn-banner');
-  if (banner) banner.href = destination.href;
 
   checkout.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
