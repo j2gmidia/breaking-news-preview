@@ -379,7 +379,7 @@ figure.fig.lead-video-frame {
   #pitch-offer .loto-pitch-cta.is-clicking { transform: none; }
 }
 </style>
-<section id="pitch-offer" class="loto-pitch" aria-label="Lotto Money">
+<section id="pitch-offer" class="loto-pitch" aria-label="Lotto Money" hidden>
   <a id="btn-get-access" class="loto-pitch-cta" href="https://paggins.com/checkout/b1ddf447-e193-4d7d-bd03-c75645b7b816">
     <span class="loto-pitch-copy">
       <span>Click Here to Get Lotto Money</span>
@@ -399,7 +399,7 @@ figure.fig.lead-video-frame {
 (() => {
   const pitch = document.getElementById('pitch-offer');
   const player = document.getElementById('vid-6ad0498770a2e753bbf89f16');
-  const pitchTime = 0;
+  const pitchTime = 1940;
 
   function revealPitch() {
     pitch.hidden = false;
